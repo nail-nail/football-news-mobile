@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:football_news/menu.dart';
 // TODO: Impor halaman NewsFormPage jika sudah dibuat
 import 'package:football_news/newslist_form.dart';
+import 'package:football_news/screens/news_entry_list.dart';
 
 class LeftDrawer extends StatelessWidget {
+  
   const LeftDrawer({super.key});
   @override
   Widget build(BuildContext context) {
@@ -34,6 +36,17 @@ class LeftDrawer extends StatelessWidget {
             ),
           ),
           // TODO: Bagian routing
+          ListTile(
+    leading: const Icon(Icons.add_reaction_rounded),
+    title: const Text('News List'),
+    onTap: () {
+        // Route to news list page
+        Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const NewsEntryListPage()),
+        );
+    },
+),
           ListTile(
             leading: const Icon(Icons.home_outlined),
             title: const Text('Home'),
